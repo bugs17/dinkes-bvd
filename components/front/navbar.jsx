@@ -42,12 +42,12 @@ export function Navbar() {
               <Phone className="h-3.5 w-3.5" /> Call Center: 112 / 119
             </span>
             <span className="flex items-center gap-2">
-              <Mail className="h-3.5 w-3.5" /> dinkes@jakarta.go.id
+              <Mail className="h-3.5 w-3.5" /> dinkes@bovendigoelkab.go.id
             </span>
           </div>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 cursor-pointer hover:text-foreground transition-colors">
-              <Globe className="h-3.5 w-3.5" /> ID | EN
+              {/* <Globe className="h-3.5 w-3.5" /> ID | EN */}
             </span>
           </div>
         </div>
@@ -65,7 +65,7 @@ export function Navbar() {
               DINAS KESEHATAN
             </span>
             <span className="text-xs text-muted-foreground font-medium tracking-wide">
-              PROVINSI DKI JAKARTA
+              KABUPATEN BOVEN DIGOEL
             </span>
           </div>
         </Link>
