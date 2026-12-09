@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 48" fill="none">
+  <defs>
+    <mask id="satusehat-plus">
+      <rect width="40" height="40" fill="#fff"/>
+      <rect x="17.2" y="7" width="5.6" height="26" rx="1.4" fill="#000"/>
+      <rect x="7" y="17.2" width="26" height="5.6" rx="1.4" fill="#000"/>
+    </mask>
+  </defs>
+  <g transform="translate(4 4)" mask="url(#satusehat-plus)">
+    <circle cx="12" cy="12" r="12.2" fill="#1AA6A0"/>
+    <circle cx="28" cy="12" r="12.2" fill="#C5D334"/>
+    <circle cx="12" cy="28" r="12.2" fill="#C5D334"/>
+    <circle cx="28" cy="28" r="12.2" fill="#1AA6A0"/>
+  </g>
+  <circle cx="9.2" cy="9.2" r="2.3" fill="#1AA6A0"/>
+  <text
+    x="52"
+    y="31"
+    fill="#3d3d3d"
+    font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="18"
+    font-weight="700"
+    letter-spacing="0.4"
+  >SATUSEHAT</text>
+</svg>
