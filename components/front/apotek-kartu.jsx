@@ -28,6 +28,16 @@ export function ApotekKartu({ onLihatPeta }) {
                 <h2 className="mt-0.5 font-serif text-lg text-foreground">
                   {apotek.nama}
                 </h2>
+                <ul className="mt-2 flex flex-wrap gap-1.5">
+                  {apotek.praktek.map((item) => (
+                    <li
+                      key={item}
+                      className="border border-border px-2 py-0.5 text-[11px] text-foreground"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
                 <dl className="mt-3 space-y-2 text-sm text-foreground/90">
                   <div className="flex gap-2">
                     <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />

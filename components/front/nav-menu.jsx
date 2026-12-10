@@ -2,8 +2,30 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { ChevronDown, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
+
+function isPathActive(href, pathname) {
+  if (!href) return false
+  if (href === "/") return pathname === "/"
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
+
+function isItemActive(item, pathname) {
+  if (item.href) return isPathActive(item.href, pathname)
+  if (item.children) {
+    return item.children.some((child) => isItemActive(child, pathname))
+  }
+  return false
+}
+
+function activeBranchTitle(items, pathname) {
+  const match = items.find(
+    (item) => item.children && isItemActive(item, pathname)
+  )
+  return match?.title ?? null
+}
 
 export const menuItems = [
   { title: "Beranda", href: "/" },
@@ -83,7 +105,21 @@ export const menuItems = [
 const itemClass =
   "flex w-full items-center justify-between gap-4 px-3 py-2 text-[13px] text-foreground/90 hover:bg-muted hover:text-foreground text-left"
 
+const itemAktifClass =
+  "bg-primary/20 text-primary font-medium hover:bg-primary/25 hover:text-primary"
+
+const topClass =
+  "relative flex h-10 items-center px-3 text-[13px]"
+
+const topAktifClass =
+  "font-medium text-primary after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-primary"
+
+const topIdleClass =
+  "text-foreground/80 hover:text-foreground"
+
 function DropdownPanel({ items, align = "left", flyout = "right" }) {
+  const pathname = usePathname()
+
   return (
     <ul
       className={cn(
@@ -91,46 +127,65 @@ function DropdownPanel({ items, align = "left", flyout = "right" }) {
         align === "right" ? "ml-auto" : null
       )}
     >
-      {items.map((item) => (
-        <li key={item.title} className="relative group/sub">
-          {item.children ? (
-            <>
-              <button type="button" className={itemClass}>
-                {item.title}
-                <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-              </button>
-              <div
-                className={cn(
-                  "absolute top-0 z-[70] hidden group-hover/sub:block group-focus-within/sub:block",
-                  flyout === "left" ? "right-full pr-1" : "left-full pl-1"
-                )}
+      {items.map((item) => {
+        const aktif = isItemActive(item, pathname)
+        return (
+          <li key={item.title} className="relative group/sub">
+            {item.children ? (
+              <>
+                <button
+                  type="button"
+                  className={cn(itemClass, aktif && itemAktifClass)}
+                >
+                  {item.title}
+                  <ChevronRight
+                    className={cn(
+                      "h-3.5 w-3.5 shrink-0",
+                      aktif ? "text-primary" : "text-muted-foreground"
+                    )}
+                  />
+                </button>
+                <div
+                  className={cn(
+                    "absolute top-0 z-[70] hidden group-hover/sub:block group-focus-within/sub:block",
+                    flyout === "left" ? "right-full pr-1" : "left-full pl-1"
+                  )}
+                >
+                  <DropdownPanel items={item.children} flyout={flyout} />
+                </div>
+              </>
+            ) : (
+              <Link
+                href={item.href}
+                aria-current={aktif ? "page" : undefined}
+                className={cn(itemClass, aktif && itemAktifClass)}
               >
-                <DropdownPanel items={item.children} flyout={flyout} />
-              </div>
-            </>
-          ) : (
-            <Link href={item.href} className={itemClass}>
-              {item.title}
-            </Link>
-          )}
-        </li>
-      ))}
+                {item.title}
+              </Link>
+            )}
+          </li>
+        )
+      })}
     </ul>
   )
 }
 
 export function DesktopNav() {
+  const pathname = usePathname()
+
   return (
     <nav className="hidden lg:block border-t border-border">
       <ul className="mx-auto max-w-6xl px-4 flex items-stretch">
         {menuItems.map((item, index) => {
           const alignRight = index >= menuItems.length - 2
+          const aktif = isItemActive(item, pathname)
           if (!item.children) {
             return (
               <li key={item.title}>
                 <Link
                   href={item.href}
-                  className="flex items-center h-10 px-3 text-[13px] text-foreground/80 hover:text-foreground border-b-2 border-transparent hover:border-primary"
+                  aria-current={aktif ? "page" : undefined}
+                  className={cn(topClass, aktif ? topAktifClass : topIdleClass)}
                 >
                   {item.title}
                 </Link>
@@ -142,8 +197,13 @@ export function DesktopNav() {
             <li key={item.title} className="relative group">
               <button
                 type="button"
-                className="flex items-center gap-1 h-10 px-3 text-[13px] text-foreground/80 hover:text-foreground border-b-2 border-transparent group-hover:border-primary group-focus-within:border-primary"
                 aria-haspopup="true"
+                aria-current={aktif ? "true" : undefined}
+                className={cn(
+                  topClass,
+                  "gap-1",
+                  aktif ? topAktifClass : topIdleClass
+                )}
               >
                 {item.title}
                 <ChevronDown className="h-3.5 w-3.5" />
@@ -169,17 +229,23 @@ export function DesktopNav() {
 }
 
 function MobileBranch({ items, onNavigate, depth = 0 }) {
-  const [open, setOpen] = useState(null)
+  const pathname = usePathname()
+  const [open, setOpen] = useState(() => activeBranchTitle(items, pathname))
 
   return (
     <ul className={depth === 0 ? "flex flex-col" : "flex flex-col border-l border-border ml-3"}>
       {items.map((item) => {
+        const aktif = isItemActive(item, pathname)
         if (!item.children) {
           return (
             <li key={item.title}>
               <Link
                 href={item.href}
-                className="block px-3 py-2 text-sm text-foreground/90"
+                aria-current={aktif ? "page" : undefined}
+                className={cn(
+                  "block px-3 py-2 text-sm",
+                  aktif ? itemAktifClass : "text-foreground/90"
+                )}
                 onClick={onNavigate}
               >
                 {item.title}
@@ -193,8 +259,12 @@ function MobileBranch({ items, onNavigate, depth = 0 }) {
           <li key={item.title}>
             <button
               type="button"
-              className="flex w-full items-center justify-between px-3 py-2 text-sm text-foreground"
+              className={cn(
+                "flex w-full items-center justify-between px-3 py-2 text-sm",
+                aktif ? "font-medium text-primary" : "text-foreground"
+              )}
               aria-expanded={isOpen}
+              aria-current={aktif ? "true" : undefined}
               onClick={() => setOpen(isOpen ? null : item.title)}
             >
               {item.title}

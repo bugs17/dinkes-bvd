@@ -193,6 +193,21 @@ export default function ApotekPeta({ apotekIdAwal = null }) {
                 <dl className="space-y-3 text-sm">
                   <div>
                     <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                      Praktek
+                    </dt>
+                    <dd className="mt-1.5 flex flex-wrap gap-1.5">
+                      {terpilih.praktek.map((item) => (
+                        <span
+                          key={item}
+                          className="border border-border px-2 py-0.5 text-[11px] text-foreground"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">
                       Alamat
                     </dt>
                     <dd className="mt-0.5 text-foreground">{terpilih.alamat}</dd>
