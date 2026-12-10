@@ -101,7 +101,7 @@ function DropdownPanel({ items, align = "left", flyout = "right" }) {
               </button>
               <div
                 className={cn(
-                  "absolute top-0 z-10 hidden group-hover/sub:block group-focus-within/sub:block",
+                  "absolute top-0 z-[70] hidden group-hover/sub:block group-focus-within/sub:block",
                   flyout === "left" ? "right-full pr-1" : "left-full pl-1"
                 )}
               >
@@ -150,7 +150,7 @@ export function DesktopNav() {
               </button>
               <div
                 className={cn(
-                  "absolute top-[calc(100%-1px)] z-50 hidden group-hover:block group-focus-within:block",
+                  "absolute top-[calc(100%-1px)] z-[60] hidden group-hover:block group-focus-within:block",
                   alignRight ? "right-0" : "left-0"
                 )}
               >

@@ -9,16 +9,29 @@ import { X } from "lucide-react"
 import { apotekList, apotekPetaTengah } from "@/lib/apotek"
 import "leaflet/dist/leaflet.css"
 
-function pinIcon(aktif) {
+function escapeHtml(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/"/g, "&quot;")
+}
+
+function pinIcon(apotek, aktif) {
   return L.divIcon({
     className: "apotek-marker",
-    iconSize: [36, 44],
-    iconAnchor: [18, 44],
-    html: `<span class="apotek-marker-pin${aktif ? " is-active" : ""}" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
-        <path d="m8.5 8.5 7 7"/>
-      </svg>
+    iconSize: [168, 70],
+    iconAnchor: [84, 70],
+    html: `<span class="apotek-marker-inner">
+      <span class="apotek-marker-nama">${escapeHtml(apotek.nama)}</span>
+      <span class="apotek-marker-pin${aktif ? " is-active" : ""}" aria-hidden="true">
+        <span class="apotek-marker-head">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+            <path d="m8.5 8.5 7 7"/>
+          </svg>
+        </span>
+        <span class="apotek-marker-tip"></span>
+      </span>
     </span>`,
   })
 }
@@ -39,8 +52,16 @@ export default function ApotekPeta() {
   const [fotoAktif, setFotoAktif] = useState(0)
   const [siapPortal, setSiapPortal] = useState(false)
 
-  const ikonBiasa = useMemo(() => pinIcon(false), [])
-  const ikonAktif = useMemo(() => pinIcon(true), [])
+  const ikonById = useMemo(() => {
+    const ikon = {}
+    for (const apotek of apotekList) {
+      ikon[apotek.id] = {
+        biasa: pinIcon(apotek, false),
+        aktif: pinIcon(apotek, true),
+      }
+    }
+    return ikon
+  }, [])
 
   useEffect(() => {
     setSiapPortal(true)
@@ -60,7 +81,7 @@ export default function ApotekPeta() {
   }, [terpilih])
 
   return (
-    <div className="relative h-full min-h-[28rem] w-full">
+    <div className="relative isolate z-0 h-full min-h-[28rem] w-full">
       <MapContainer
         center={apotekPetaTengah}
         zoom={14}
@@ -76,7 +97,11 @@ export default function ApotekPeta() {
           <Marker
             key={apotek.id}
             position={apotek.koordinat}
-            icon={terpilih?.id === apotek.id ? ikonAktif : ikonBiasa}
+            icon={
+              terpilih?.id === apotek.id
+                ? ikonById[apotek.id].aktif
+                : ikonById[apotek.id].biasa
+            }
             eventHandlers={{
               click: () => setTerpilih(apotek),
             }}
