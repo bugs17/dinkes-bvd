@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <rect width="1100" height="720" fill="#f7f7f5"/>
+
+  <text x="550" y="42" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif" letter-spacing="1.6">DINAS KESEHATAN KABUPATEN BOVEN DIGOEL</text>
+  <text x="550" y="66" text-anchor="middle" fill="#1a1a1a" font-size="20" font-family="Georgia, serif">Struktur Organisasi</text>
+
+  <rect x="400" y="92" width="300" height="58" rx="2" fill="#5fbf9a"/>
+  <text x="550" y="116" text-anchor="middle" fill="#14352c" font-size="15" font-weight="600" font-family="Georgia, serif">Kepala Dinas</text>
+  <text x="550" y="136" text-anchor="middle" fill="#14352c" font-size="12" font-family="system-ui, sans-serif">Dinas Kesehatan</text>
+
+  <path d="M550 150 V178" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+
+  <rect x="400" y="178" width="300" height="52" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="550" y="200" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">Sekretaris Dinas</text>
+  <text x="550" y="218" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Tata usaha, program, dan keuangan</text>
+
+  <path d="M550 230 V268" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M200 268 H900" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M200 268 V296" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M550 268 V296" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M900 268 V296" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+
+  <rect x="80" y="296" width="240" height="52" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="200" y="318" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">Subbag Umum</text>
+  <text x="200" y="336" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Kepegawaian dan perlengkapan</text>
+
+  <rect x="430" y="296" width="240" height="52" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="550" y="318" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">Subbag Program</text>
+  <text x="550" y="336" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Perencanaan dan pelaporan</text>
+
+  <rect x="780" y="296" width="240" height="52" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="900" y="318" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">Subbag Keuangan</text>
+  <text x="900" y="336" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Anggaran dan aset</text>
+
+  <path d="M550 348 V390" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M137.5 390 H962.5" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M137.5 390 V418" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M412.5 390 V418" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M687.5 390 V418" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M962.5 390 V418" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+
+  <rect x="30" y="418" width="215" height="70" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="137.5" y="444" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">Bidang Kesmas</text>
+  <text x="137.5" y="464" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Kesehatan masyarakat</text>
+  <text x="137.5" y="480" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">dan gizi</text>
+
+  <rect x="305" y="418" width="215" height="70" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="412.5" y="444" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">Bidang P2P</text>
+  <text x="412.5" y="464" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Pencegahan dan</text>
+  <text x="412.5" y="480" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">pengendalian penyakit</text>
+
+  <rect x="580" y="418" width="215" height="70" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="687.5" y="444" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">Bidang Yankes</text>
+  <text x="687.5" y="464" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Pelayanan kesehatan</text>
+  <text x="687.5" y="480" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">dan rujukan</text>
+
+  <rect x="855" y="418" width="215" height="70" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="962.5" y="444" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">Bidang SDK</text>
+  <text x="962.5" y="464" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Sumber daya kesehatan</text>
+  <text x="962.5" y="480" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">dan farmasi</text>
+
+  <path d="M550 488 V536" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M250 536 H850" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M250 536 V564" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M550 536 V564" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+  <path d="M850 536 V564" stroke="#8aa090" stroke-width="1.4" fill="none"/>
+
+  <rect x="130" y="564" width="240" height="58" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="250" y="588" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">UPT Puskesmas</text>
+  <text x="250" y="606" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Pelayanan primer di distrik</text>
+
+  <rect x="430" y="564" width="240" height="58" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="550" y="588" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">RSUD Tanah Merah</text>
+  <text x="550" y="606" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Pelayanan rujukan</text>
+
+  <rect x="730" y="564" width="240" height="58" rx="2" fill="#ffffff" stroke="#c9cfc9"/>
+  <text x="850" y="588" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600" font-family="system-ui, sans-serif">RSB</text>
+  <text x="850" y="606" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Rumah sakit bersalin</text>
+</svg>
