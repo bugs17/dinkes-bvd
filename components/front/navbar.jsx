@@ -40,7 +40,7 @@ function IconYoutube({ className }) {
   )
 }
 
-export function Navbar() {
+export function Navbar({ sticky = true }) {
   const [searchQuery, setSearchQuery] = useState("")
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -51,7 +51,11 @@ export function Navbar() {
   }
 
   return (
-    <header className="w-full bg-background border-b border-border sticky top-0 z-50">
+    <header
+      className={`w-full bg-background border-b border-border ${
+        sticky ? "sticky top-0 z-50" : ""
+      }`}
+    >
       <div className="bg-primary text-primary-foreground text-[11px] tracking-wide">
         <div className="mx-auto max-w-6xl px-4 h-8 flex items-center justify-between">
           <p>Pemerintah Kabupaten Boven Digoel</p>
