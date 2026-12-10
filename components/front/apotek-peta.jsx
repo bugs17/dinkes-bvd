@@ -47,8 +47,10 @@ function PetaFokus({ apotek }) {
   return null
 }
 
-export default function ApotekPeta() {
-  const [terpilih, setTerpilih] = useState(null)
+export default function ApotekPeta({ apotekIdAwal = null }) {
+  const [terpilih, setTerpilih] = useState(
+    () => apotekList.find((item) => item.id === apotekIdAwal) ?? null
+  )
   const [fotoAktif, setFotoAktif] = useState(0)
   const [siapPortal, setSiapPortal] = useState(false)
 

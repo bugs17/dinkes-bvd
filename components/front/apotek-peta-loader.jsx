@@ -11,10 +11,10 @@ const ApotekPeta = dynamic(() => import("@/components/front/apotek-peta"), {
   ),
 })
 
-export function ApotekPetaLoader() {
+export function ApotekPetaLoader({ apotekIdAwal }) {
   return (
     <div className="h-full">
-      <ApotekPeta />
+      <ApotekPeta apotekIdAwal={apotekIdAwal} />
     </div>
   )
 }
