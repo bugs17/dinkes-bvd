@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/front/reveal"
+
 const tautan = [
   {
     nama: "Pemerintah Kabupaten Boven Digoel",
@@ -35,12 +37,14 @@ export function Tautan() {
   return (
     <section id="tautan" className="bg-muted">
       <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-        <h2 className="text-center text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-          Tautan terkait
-        </h2>
+        <Reveal>
+          <h2 className="text-center text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+            Tautan terkait
+          </h2>
+        </Reveal>
         <ul className="mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-8 md:gap-x-14">
-          {tautan.map((item) => (
-            <li key={item.nama}>
+          {tautan.map((item, index) => (
+            <Reveal as="li" key={item.nama} delay={index * 70}>
               <a
                 href={item.href}
                 target="_blank"
@@ -54,7 +58,7 @@ export function Tautan() {
                   className="h-9 md:h-11 w-auto max-w-[9.5rem] object-contain"
                 />
               </a>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

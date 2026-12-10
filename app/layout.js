@@ -22,6 +22,11 @@ export const metadata = {
   title: "Dinas Kesehatan Kabupaten Boven Digoel",
   description:
     "Portal resmi Dinas Kesehatan Kabupaten Boven Digoel — pelayanan puskesmas, rujukan, dan pengumuman dinas.",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 }
 
 export default function RootLayout({ children }) {

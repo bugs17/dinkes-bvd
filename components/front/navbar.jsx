@@ -14,37 +14,28 @@ import {
 import { DesktopNav, MobileNav } from "@/components/front/nav-menu"
 import { ThemeToggle } from "@/components/front/theme-toggle"
 
-function Emblem({ className }) {
+function IconFacebook({ className }) {
   return (
-    <svg
-      viewBox="0 0 40 40"
-      className={className}
-      aria-hidden="true"
-    >
-      <circle cx="20" cy="20" r="19" fill="var(--primary)" />
-      <circle
-        cx="20"
-        cy="20"
-        r="16.5"
-        fill="none"
-        stroke="var(--primary-foreground)"
-        strokeOpacity="0.45"
-        strokeWidth="1.2"
-      />
-      <path
-        d="M8 24c4-6 7-4 12-8s7-1 12 4"
-        fill="none"
-        stroke="var(--primary-foreground)"
-        strokeOpacity="0.7"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M20 11v6M17 14h6"
-        stroke="var(--primary-foreground)"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v8h4v-8h3.2L17 11h-4V9c0-.6.4-1 1-1Z" />
+    </svg>
+  )
+}
+
+function IconInstagram({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="3.6" />
+      <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function IconYoutube({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M22.5 7.2a3.2 3.2 0 0 0-2.2-2.3C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.4A3.2 3.2 0 0 0 1.5 7.2 33 33 0 0 0 1.1 12a33 33 0 0 0 .4 4.8 3.2 3.2 0 0 0 2.2 2.3c1.9.4 8.3.4 8.3.4s6.4 0 8.3-.4a3.2 3.2 0 0 0 2.2-2.3 33 33 0 0 0 .4-4.8 33 33 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z" />
     </svg>
   )
 }
@@ -64,7 +55,40 @@ export function Navbar() {
       <div className="bg-primary text-primary-foreground text-[11px] tracking-wide">
         <div className="mx-auto max-w-6xl px-4 h-8 flex items-center justify-between">
           <p>Pemerintah Kabupaten Boven Digoel</p>
-          <p className="hidden sm:block">Tanah Merah · Papua Selatan</p>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://maps.app.goo.gl/NCMAyt7TU5j1rpU5A"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:block max-w-[28rem] lg:max-w-none truncate hover:underline underline-offset-2"
+              title="Buka lokasi kantor di Google Maps"
+            >
+              Jl. Trans Papua No.Km, RW.5, Persatuan, Kec. Mandobo, Kabupaten Boven Digoel, Papua Selatan 99663
+            </a>
+            <nav className="flex items-center gap-1.5" aria-label="Media sosial">
+              <a
+                href="#"
+                aria-label="Facebook"
+                className="inline-flex items-center justify-center size-6 text-primary-foreground/80 hover:text-primary-foreground"
+              >
+                <IconFacebook className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#"
+                aria-label="Instagram"
+                className="inline-flex items-center justify-center size-6 text-primary-foreground/80 hover:text-primary-foreground"
+              >
+                <IconInstagram className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#"
+                aria-label="YouTube"
+                className="inline-flex items-center justify-center size-6 text-primary-foreground/80 hover:text-primary-foreground"
+              >
+                <IconYoutube className="h-3.5 w-3.5" />
+              </a>
+            </nav>
+          </div>
         </div>
       </div>
 
@@ -73,7 +97,11 @@ export function Navbar() {
       <div className="mx-auto max-w-6xl px-4">
         <div className="flex items-center justify-between gap-4 py-3 md:py-4">
           <Link href="/" className="flex items-center gap-3 min-w-0">
-            <Emblem className="h-11 w-11 shrink-0" />
+            <img
+              src="/logo.png"
+              alt="Lambang Kabupaten Boven Digoel"
+              className="h-11 w-11 shrink-0 object-contain"
+            />
             <span className="flex flex-col min-w-0">
               <span className="font-serif text-[15px] sm:text-lg leading-tight text-foreground">
                 Dinas Kesehatan

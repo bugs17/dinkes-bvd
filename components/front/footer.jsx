@@ -1,17 +1,27 @@
+import { Reveal } from "@/components/front/reveal"
+
 export function Footer() {
   return (
     <footer id="kontak" className="bg-primary text-primary-foreground">
+      <Reveal>
       <div className="mx-auto max-w-6xl px-4 py-10 md:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         <div>
           <p className="font-serif text-lg">Dinas Kesehatan</p>
           <p className="mt-1 text-sm text-primary-foreground/80">
             Kabupaten Boven Digoel
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-primary-foreground/80">
-            Tanah Merah
+          <a
+            href="https://maps.app.goo.gl/NCMAyt7TU5j1rpU5A"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 block text-sm leading-relaxed text-primary-foreground/80 hover:text-primary-foreground hover:underline underline-offset-4"
+          >
+            Jl. Trans Papua No.Km, RW.5, Persatuan
             <br />
-            Papua Selatan
-          </p>
+            Kec. Mandobo, Kabupaten Boven Digoel
+            <br />
+            Papua Selatan 99663
+          </a>
         </div>
 
         <div>
@@ -42,6 +52,7 @@ export function Footer() {
           </p>
         </div>
       </div>
+      </Reveal>
 
       <div className="border-t border-primary-foreground/15">
         <p className="mx-auto max-w-6xl px-4 py-4 text-[11px] text-primary-foreground/60">

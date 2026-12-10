@@ -1,4 +1,5 @@
 import { HeroSlideshow } from "@/components/front/hero-slideshow"
+import { Reveal } from "@/components/front/reveal"
 
 const WAVE_STYLE = `
 @keyframes dinkes-wave-x {
@@ -88,18 +89,25 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/35 to-black/20" />
 
       <div className="relative mx-auto max-w-6xl px-4 py-14 md:py-20 lg:py-24 pb-28 md:pb-32">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-white/70">
-          Pemerintah Kabupaten Boven Digoel
-        </p>
-        <h1 className="mt-3 max-w-3xl font-display text-[2.05rem] leading-[1.15] sm:text-5xl md:text-[3.15rem] md:leading-[1.12] tracking-[-0.02em]">
-          Selamat datang di website resmi{" "}
-          <em className="italic font-medium text-white">Dinas Kesehatan Boven Digoel</em>
-        </h1>
-        <p className="mt-4 max-w-xl text-sm sm:text-base text-white/80 leading-relaxed">
-          Pengumuman dinas, data puskesmas, dan program kesehatan masyarakat
-          untuk seluruh distrik.
-        </p>
+        <Reveal>
+          <p className="text-[11px] uppercase tracking-[0.22em] text-white/70">
+            Pemerintah Kabupaten Boven Digoel
+          </p>
+        </Reveal>
+        <Reveal delay={90}>
+          <h1 className="mt-3 max-w-3xl font-display text-[2.05rem] leading-[1.15] sm:text-5xl md:text-[3.15rem] md:leading-[1.12] tracking-[-0.02em]">
+            Selamat datang di website resmi{" "}
+            <em className="italic font-medium text-white">Dinas Kesehatan Boven Digoel</em>
+          </h1>
+        </Reveal>
+        <Reveal delay={170}>
+          <p className="mt-4 max-w-xl text-sm sm:text-base text-white/80 leading-relaxed">
+            Pengumuman dinas, data puskesmas, dan program kesehatan masyarakat
+            untuk seluruh distrik.
+          </p>
+        </Reveal>
 
+        <Reveal delay={260}>
         <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm border-t border-white/20 pt-5">
           <div>
             <dt className="text-[11px] uppercase tracking-wider text-white/65">
@@ -120,6 +128,7 @@ export function Hero() {
             <dd className="mt-0.5 font-medium">Senin–Jumat, 08.00–15.00</dd>
           </div>
         </dl>
+        </Reveal>
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] min-h-32">

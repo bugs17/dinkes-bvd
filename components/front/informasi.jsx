@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { posterList } from "@/lib/informasi"
+import { Reveal } from "@/components/front/reveal"
 
 export function Informasi() {
   const scrollerRef = useRef(null)
@@ -19,6 +20,7 @@ export function Informasi() {
   return (
     <section id="informasi" className="bg-background">
       <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
+        <Reveal>
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <h2 className="font-serif text-xl sm:text-2xl text-foreground">
@@ -47,15 +49,18 @@ export function Informasi() {
             </button>
           </div>
         </div>
+        </Reveal>
 
         <div
           ref={scrollerRef}
           className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
-          {posterList.map((poster) => (
-            <article
+          {posterList.map((poster, index) => (
+            <Reveal
+              as="article"
               key={poster.id}
               data-poster
+              delay={index * 70}
               className="snap-start shrink-0 w-[11.5rem] sm:w-[14rem] md:w-[15.5rem] border border-border bg-background"
             >
               <div className="aspect-[3/4] overflow-hidden bg-muted">
@@ -73,7 +78,7 @@ export function Informasi() {
                   {poster.keterangan}
                 </p>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>
