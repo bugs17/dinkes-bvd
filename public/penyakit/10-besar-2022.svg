@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <rect width="1100" height="720" fill="#f7f7f5"/>
+  <text x="550" y="36" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif" letter-spacing="1.6">DINAS KESEHATAN KABUPATEN BOVEN DIGOEL</text>
+  <text x="550" y="64" text-anchor="middle" fill="#1a1a1a" font-size="22" font-family="Georgia, serif">10 Besar Penyakit Tahun 2022</text>
+  <text x="550" y="86" text-anchor="middle" fill="#5c5c5c" font-size="12" font-family="system-ui, sans-serif">Rekapitulasi kasus dari Puskesmas, RSUD, apotek, dan klinik</text>
+
+  <circle cx="56" cy="128" r="12" fill="#3d9a72"/>
+  <text x="56" y="132" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600" font-family="system-ui, sans-serif">1</text>
+  <text x="80" y="132" fill="#1a1a1a" font-size="14" font-family="system-ui, sans-serif">ISPA</text>
+  <rect x="300" y="114" width="640" height="28" rx="2" fill="#3d9a72"/>
+  <text x="952" y="133" fill="#1a1a1a" font-size="12" font-family="system-ui, sans-serif">1.650 kasus</text>
+
+  <circle cx="56" cy="180" r="12" fill="#5fbf9a"/>
+  <text x="56" y="184" text-anchor="middle" fill="#14352c" font-size="11" font-weight="600" font-family="system-ui, sans-serif">2</text>
+  <text x="80" y="184" fill="#1a1a1a" font-size="14" font-family="system-ui, sans-serif">Malaria</text>
+  <rect x="300" y="166" width="544" height="28" rx="2" fill="#5fbf9a"/>
+  <text x="856" y="185" fill="#1a1a1a" font-size="12" font-family="system-ui, sans-serif">1.402 kasus</text>
+
+  <circle cx="56" cy="232" r="12" fill="#5fbf9a"/>
+  <text x="56" y="236" text-anchor="middle" fill="#14352c" font-size="11" font-weight="600" font-family="system-ui, sans-serif">3</text>
+  <text x="80" y="236" fill="#1a1a1a" font-size="14" font-family="system-ui, sans-serif">Diare</text>
+  <rect x="300" y="218" width="357" height="28" rx="2" fill="#5fbf9a"/>
+  <text x="669" y="237" fill="#1a1a1a" font-size="12" font-family="system-ui, sans-serif">920 kasus</text>
+
+  <circle cx="56" cy="284" r="12" fill="#5fbf9a"/>
+  <text x="56" y="288" text-anchor="middle" fill="#14352c" font-size="11" font-weight="600" font-family="system-ui, sans-serif">4</text>
+  <text x="80" y="288" fill="#1a1a1a" font-size="14" font-family="system-ui, sans-serif">Hipertensi</text>
+  <rect x="300" y="270" width="311" height="28" rx="2" fill="#5fbf9a"/>
+  <text x="623" y="289" fill="#1a1a1a" font-size="12" font-family="system-ui, sans-serif">801 kasus</text>
+
+  <circle cx="56" cy="336" r="12" fill="#5fbf9a"/>
+  <text x="56" y="340" text-anchor="middle" fill="#14352c" font-size="11" font-weight="600" font-family="system-ui, sans-serif">5</text>
+  <text x="80" y="340" fill="#1a1a1a" font-size="14" font-family="system-ui, sans-serif">Gastritis</text>
+  <rect x="300" y="322" width="254" height="28" rx="2" fill="#5fbf9a"/>
+  <text x="566" y="341" fill="#1a1a1a" font-size="12" font-family="system-ui, sans-serif">655 kasus</text>
+
+  <circle cx="56" cy="388" r="12" fill="#5fbf9a"/>
+  <text x="56" y="392" text-anchor="middle" fill="#14352c" font-size="11" font-weight="600" font-family="system-ui, sans-serif">6</text>
+  <text x="80" y="392" fill="#1a1a1a" font-size="14" font-family="system-ui, sans-serif">Dermatitis</text>
+  <rect x="300" y="374" width="237" height="28" rx="2" fill="#5fbf9a"/>
+  <text x="549" y="393" fill="#1a1a1a" font-size="12" font-family="system-ui, sans-serif">610 kasus</text>
+
+  <circle cx="56" cy="440" r="12" fill="#5fbf9a"/>
+  <text x="56" y="444" text-anchor="middle" fill="#14352c" font-size="11" font-weight="600" font-family="system-ui, sans-serif">7</text>
+  <text x="80" y="444" fill="#1a1a1a" font-size="14" font-family="system-ui, sans-serif">Tuberkulosis Paru</text>
+  <rect x="300" y="426" width="182" height="28" rx="2" fill="#5fbf9a"/>
+  <text x="494" y="445" fill="#1a1a1a" font-size="12" font-family="system-ui, sans-serif">470 kasus</text>
+
+  <circle cx="56" cy="492" r="12" fill="#5fbf9a"/>
+  <text x="56" y="496" text-anchor="middle" fill="#14352c" font-size="11" font-weight="600" font-family="system-ui, sans-serif">8</text>
+  <text x="80" y="496" fill="#1a1a1a" font-size="14" font-family="system-ui, sans-serif">Infeksi Kulit</text>
+  <rect x="300" y="478" width="156" height="28" rx="2" fill="#5fbf9a"/>
+  <text x="468" y="497" fill="#1a1a1a" font-size="12" font-family="system-ui, sans-serif">402 kasus</text>
+
+  <circle cx="56" cy="544" r="12" fill="#5fbf9a"/>
+  <text x="56" y="548" text-anchor="middle" fill="#14352c" font-size="11" font-weight="600" font-family="system-ui, sans-serif">9</text>
+  <text x="80" y="548" fill="#1a1a1a" font-size="14" font-family="system-ui, sans-serif">Anemia</text>
+  <rect x="300" y="530" width="140" height="28" rx="2" fill="#5fbf9a"/>
+  <text x="452" y="549" fill="#1a1a1a" font-size="12" font-family="system-ui, sans-serif">360 kasus</text>
+
+  <circle cx="56" cy="596" r="12" fill="#5fbf9a"/>
+  <text x="56" y="600" text-anchor="middle" fill="#14352c" font-size="11" font-weight="600" font-family="system-ui, sans-serif">10</text>
+  <text x="80" y="600" fill="#1a1a1a" font-size="14" font-family="system-ui, sans-serif">Diabetes Mellitus</text>
+  <rect x="300" y="582" width="132" height="28" rx="2" fill="#5fbf9a"/>
+  <text x="444" y="601" fill="#1a1a1a" font-size="12" font-family="system-ui, sans-serif">340 kasus</text>
+
+  <text x="40" y="668" fill="#8a8a8a" font-size="11" font-family="system-ui, sans-serif">Sumber: rekapitulasi manual fasilitas kesehatan Kabupaten Boven Digoel. Data dummy untuk pratinjau.</text>
+  <text x="40" y="688" fill="#8a8a8a" font-size="11" font-family="system-ui, sans-serif">Grafik interaktif perbandingan tahun atau bulan akan tersedia setelah data terintegrasi.</text>
+</svg>
