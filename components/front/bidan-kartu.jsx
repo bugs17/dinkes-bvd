@@ -3,8 +3,13 @@
 import { MapPin, Phone, Clock } from "lucide-react"
 import { bidanList } from "@/lib/bidan"
 import { Reveal } from "@/components/front/reveal"
+import { FaskesKartuKosong } from "@/components/front/faskes-kosong"
 
 export function BidanKartu({ onLihatPeta }) {
+  if (bidanList.length === 0) {
+    return <FaskesKartuKosong label="bidan praktek mandiri" />
+  }
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 md:py-10">
       <p className="text-sm text-muted-foreground">

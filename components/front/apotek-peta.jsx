@@ -7,6 +7,7 @@ import L from "leaflet"
 import { AnimatePresence, motion } from "motion/react"
 import { X } from "lucide-react"
 import { apotekList, apotekPetaTengah } from "@/lib/apotek"
+import { FaskesPetaKosong } from "@/components/front/faskes-kosong"
 import "leaflet/dist/leaflet.css"
 
 function escapeHtml(value) {
@@ -111,9 +112,13 @@ export default function ApotekPeta({ apotekIdAwal = null }) {
         ))}
       </MapContainer>
 
-      <p className="pointer-events-none absolute left-16 top-3 z-[500] bg-background/90 border border-border px-3 py-1.5 text-xs text-foreground">
-        {apotekList.length} apotek terdaftar
-      </p>
+      {apotekList.length === 0 ? (
+        <FaskesPetaKosong label="apotek" />
+      ) : (
+        <p className="pointer-events-none absolute left-16 top-3 z-[500] bg-background/90 border border-border px-3 py-1.5 text-xs text-foreground">
+          {apotekList.length} apotek terdaftar
+        </p>
+      )}
 
       {siapPortal &&
         createPortal(

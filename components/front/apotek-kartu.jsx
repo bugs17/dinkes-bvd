@@ -3,8 +3,13 @@
 import { MapPin, Phone, Clock } from "lucide-react"
 import { apotekList } from "@/lib/apotek"
 import { Reveal } from "@/components/front/reveal"
+import { FaskesKartuKosong } from "@/components/front/faskes-kosong"
 
 export function ApotekKartu({ onLihatPeta }) {
+  if (apotekList.length === 0) {
+    return <FaskesKartuKosong label="apotek" />
+  }
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 md:py-10">
       <p className="text-sm text-muted-foreground">

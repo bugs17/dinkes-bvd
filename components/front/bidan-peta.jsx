@@ -7,6 +7,7 @@ import L from "leaflet"
 import { AnimatePresence, motion } from "motion/react"
 import { X } from "lucide-react"
 import { bidanList, bidanPetaTengah } from "@/lib/bidan"
+import { FaskesPetaKosong } from "@/components/front/faskes-kosong"
 import "leaflet/dist/leaflet.css"
 
 function escapeHtml(value) {
@@ -113,9 +114,13 @@ export default function BidanPeta({ bidanIdAwal = null }) {
         ))}
       </MapContainer>
 
-      <p className="pointer-events-none absolute left-16 top-3 z-[500] bg-background/90 border border-border px-3 py-1.5 text-xs text-foreground">
-        {bidanList.length} bidan praktek mandiri terdaftar
-      </p>
+      {bidanList.length === 0 ? (
+        <FaskesPetaKosong label="bidan praktek mandiri" />
+      ) : (
+        <p className="pointer-events-none absolute left-16 top-3 z-[500] bg-background/90 border border-border px-3 py-1.5 text-xs text-foreground">
+          {bidanList.length} bidan praktek mandiri terdaftar
+        </p>
+      )}
 
       {siapPortal &&
         createPortal(
