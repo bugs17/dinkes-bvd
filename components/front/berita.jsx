@@ -11,7 +11,7 @@ function BeritaItem({ item }) {
   return (
     <article className="flex gap-4 sm:gap-5 group">
       <Link
-        href="/berita"
+        href={`/berita/${item.slug}`}
         className="relative shrink-0 w-[7.5rem] sm:w-44 aspect-[4/3] overflow-hidden bg-background border border-border"
       >
         <img
@@ -25,7 +25,10 @@ function BeritaItem({ item }) {
           {item.tanggal}
         </p>
         <h3 className="mt-1 font-serif text-base sm:text-lg leading-snug text-foreground">
-          <Link href="/berita" className="hover:underline underline-offset-4">
+          <Link
+            href={`/berita/${item.slug}`}
+            className="hover:underline underline-offset-4"
+          >
             {item.judul}
           </Link>
         </h3>
