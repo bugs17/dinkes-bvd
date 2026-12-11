@@ -1,11 +1,12 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronDown, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { menuUptDinas } from "@/lib/upt-dinas"
+import { muatMenuUptDinas } from "@/lib/upt-menu-aksi"
 
 function isPathActive(href, pathname) {
   if (!href) return false
@@ -28,56 +29,78 @@ function activeBranchTitle(items, pathname) {
   return match?.title ?? null
 }
 
-export const menuItems = [
-  { title: "Beranda", href: "/" },
-  {
-    title: "Layanan Publik",
-    children: [
-      {
-        title: "Rekom Operasional",
-        children: [
-          { title: "Apotek", href: "/layanan-publik/rekom-operasional/apotek" },
-          {
-            title: "Bidan Praktek Mandiri",
-            href: "/layanan-publik/rekom-operasional/bidan-praktek-mandiri",
-          },
-          {
-            title: "Klinik Utama",
-            href: "/layanan-publik/rekom-operasional/klinik-utama",
-          },
-          {
-            title: "Klinik Kecantikan",
-            href: "/layanan-publik/rekom-operasional/klinik-kecantikan",
-          },
-        ],
-      },
-    ],
-  },
-  { title: "Berita", href: "/berita" },
-  {
-    title: "Profil",
-    children: [
-      { title: "Organisasi", href: "/profil/organisasi" },
-      { title: "Profil Dinas", href: "/profil/profil-dinas" },
-      { title: "Dokumen LAKIP", href: "/profil/dokumen-lakip" },
-      { title: "Dokumen RENJA", href: "/profil/dokumen-renja" },
-      { title: "Dokumen RENSTRA", href: "/profil/dokumen-renstra" },
-      { title: "Laporan SPM", href: "/profil/laporan-spm" },
-      { title: "10 Besar Penyakit", href: "/profil/10-besar-penyakit" },
-    ],
-  },
-  {
-    title: "UPT Dinas",
-    children: menuUptDinas,
-  },
-  {
-    title: "Publikasi",
-    children: [
-      { title: "Unduhan", href: "/publikasi/unduhan" },
-      { title: "Galeri", href: "/publikasi/galeri" },
-    ],
-  },
-]
+export function menuSitus(menuUpt) {
+  return [
+    { title: "Beranda", href: "/" },
+    {
+      title: "Layanan Publik",
+      children: [
+        {
+          title: "Rekom Operasional",
+          children: [
+            { title: "Apotek", href: "/layanan-publik/rekom-operasional/apotek" },
+            {
+              title: "Bidan Praktek Mandiri",
+              href: "/layanan-publik/rekom-operasional/bidan-praktek-mandiri",
+            },
+            {
+              title: "Klinik Utama",
+              href: "/layanan-publik/rekom-operasional/klinik-utama",
+            },
+            {
+              title: "Klinik Kecantikan",
+              href: "/layanan-publik/rekom-operasional/klinik-kecantikan",
+            },
+          ],
+        },
+      ],
+    },
+    { title: "Berita", href: "/berita" },
+    {
+      title: "Profil",
+      children: [
+        { title: "Organisasi", href: "/profil/organisasi" },
+        { title: "Profil Dinas", href: "/profil/profil-dinas" },
+        { title: "Dokumen LAKIP", href: "/profil/dokumen-lakip" },
+        { title: "Dokumen RENJA", href: "/profil/dokumen-renja" },
+        { title: "Dokumen RENSTRA", href: "/profil/dokumen-renstra" },
+        { title: "Laporan SPM", href: "/profil/laporan-spm" },
+        { title: "10 Besar Penyakit", href: "/profil/10-besar-penyakit" },
+      ],
+    },
+    {
+      title: "UPT Dinas",
+      children: menuUpt,
+    },
+    {
+      title: "Publikasi",
+      children: [
+        { title: "Unduhan", href: "/publikasi/unduhan" },
+        { title: "Galeri", href: "/publikasi/galeri" },
+      ],
+    },
+  ]
+}
+
+export const menuItems = menuSitus(menuUptDinas)
+
+function useMenuSitus() {
+  const [menuUpt, setMenuUpt] = useState(menuUptDinas)
+
+  useEffect(() => {
+    let hidup = true
+    muatMenuUptDinas()
+      .then((data) => {
+        if (hidup && Array.isArray(data)) setMenuUpt(data)
+      })
+      .catch(() => {})
+    return () => {
+      hidup = false
+    }
+  }, [])
+
+  return menuSitus(menuUpt)
+}
 
 const itemClass =
   "flex w-full items-center justify-between gap-4 px-3 py-2 text-[13px] text-foreground/90 hover:bg-muted hover:text-foreground text-left"
@@ -149,12 +172,13 @@ function DropdownPanel({ items, align = "left", flyout = "right" }) {
 
 export function DesktopNav() {
   const pathname = usePathname()
+  const items = useMenuSitus()
 
   return (
     <nav className="hidden lg:block border-t border-border">
       <ul className="mx-auto max-w-6xl px-4 flex items-stretch">
-        {menuItems.map((item, index) => {
-          const alignRight = index >= menuItems.length - 2
+        {items.map((item, index) => {
+          const alignRight = index >= items.length - 2
           const aktif = isItemActive(item, pathname)
           if (!item.children) {
             return (
@@ -267,9 +291,10 @@ function MobileBranch({ items, onNavigate, depth = 0 }) {
 }
 
 export function MobileNav({ onNavigate }) {
+  const items = useMenuSitus()
   return (
     <nav className="lg:hidden border-t border-border py-2 pb-3">
-      <MobileBranch items={menuItems} onNavigate={onNavigate} />
+      <MobileBranch items={items} onNavigate={onNavigate} />
     </nav>
   )
 }

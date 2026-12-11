@@ -2,19 +2,13 @@ import { notFound } from "next/navigation"
 import { Footer } from "@/components/front/footer"
 import { Navbar } from "@/components/front/navbar"
 import { UptProfil } from "@/components/front/upt-profil"
-import {
-  getPuskesmas,
-  getPuskesmasTerkait,
-  paramsPuskesmas,
-} from "@/lib/upt-dinas"
+import { ambilPuskesmasBySlug, ambilPuskesmasTerkait } from "@/lib/puskesmas"
 
-export function generateStaticParams() {
-  return paramsPuskesmas()
-}
+export const dynamic = "force-dynamic"
 
 export async function generateMetadata({ params }) {
   const { distrik, slug } = await params
-  const item = getPuskesmas(distrik, slug)
+  const item = await ambilPuskesmasBySlug(distrik, slug)
   if (!item) {
     return { title: "Puskesmas tidak ditemukan" }
   }
@@ -26,9 +20,11 @@ export async function generateMetadata({ params }) {
 
 export default async function PuskesmasPage({ params }) {
   const { distrik, slug } = await params
-  const item = getPuskesmas(distrik, slug)
+  const item = await ambilPuskesmasBySlug(distrik, slug)
 
   if (!item) notFound()
+
+  const terkait = await ambilPuskesmasTerkait(distrik, slug)
 
   return (
     <>
@@ -50,7 +46,7 @@ export default async function PuskesmasPage({ params }) {
           kepala={item.kepala}
           layanan={item.layanan}
           tentang={item.tentang}
-          terkait={getPuskesmasTerkait(distrik, slug)}
+          terkait={terkait}
           terkaitJudul={`UPT lain di Distrik ${item.distrik.nama}`}
         />
       </main>
