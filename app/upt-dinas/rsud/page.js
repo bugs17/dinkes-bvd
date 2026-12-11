@@ -23,6 +23,7 @@ export default function RsudPage() {
           nama={uptRsud.nama}
           jenis={uptRsud.jenis}
           foto={uptRsud.foto}
+          bed={uptRsud.bed}
           alamat={uptRsud.alamat}
           telepon={uptRsud.telepon}
           jam={uptRsud.jam}
