@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 const TAHUN_MIN = 1990
 
-export function PilihTahun({ id, name, nilai, onGanti }) {
+export function PilihTahun({ id, name, nilai, onGanti, disabled = false }) {
   const tahunMax = new Date().getFullYear() + 1
   const [buka, setBuka] = useState(false)
   const [awal, setAwal] = useState(() => Math.floor(nilai / 12) * 12)
@@ -35,14 +35,25 @@ export function PilihTahun({ id, name, nilai, onGanti }) {
 
   const daftar = Array.from({ length: 12 }, (_, index) => awal + index)
 
+  if (disabled) {
+    return (
+      <div>
+        <input id={id} type="hidden" name={name} value={String(nilai)} />
+        <p className={`${inputKelas} cursor-default bg-muted text-muted-foreground`}>
+          {nilai}
+        </p>
+      </div>
+    )
+  }
+
   return (
     <div ref={akar} className="relative">
-      <input type="hidden" name={name} value={nilai} />
+      <input id={id} type="hidden" name={name} value={String(nilai)} />
       <button
-        id={id}
         type="button"
         aria-haspopup="dialog"
         aria-expanded={buka}
+        aria-controls={`${id}-kalender`}
         onClick={() => setBuka((status) => !status)}
         className={`${inputKelas} text-left`}
       >
@@ -50,6 +61,7 @@ export function PilihTahun({ id, name, nilai, onGanti }) {
       </button>
       {buka ? (
         <div
+          id={`${id}-kalender`}
           role="dialog"
           aria-label="Pilih tahun"
           className="absolute z-30 mt-1 w-full min-w-[14rem] border border-border bg-background p-2 shadow-sm"

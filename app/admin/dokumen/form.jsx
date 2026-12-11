@@ -58,7 +58,7 @@ export function DokumenForm({ action, awal, labelKirim }) {
       toastError("Jenis dokumen wajib dipilih.")
       return
     }
-    if (!String(form.tahun?.value || "").trim()) {
+    if (!String(new FormData(form).get("tahun") || "").trim()) {
       event.preventDefault()
       toastError("Tahun wajib dipilih.")
       return

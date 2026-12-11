@@ -3,19 +3,18 @@
 import { useState } from "react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
-import { penyakitList } from "@/lib/penyakit"
 
 const TAMPIL_AWAL = 5
 
-export function PenyakitArsip() {
-  const terurut = [...penyakitList].sort((a, b) => b.urutan - a.urutan)
+export function PenyakitArsip({ daftar = [] }) {
+  const terurut = [...daftar].sort((a, b) => b.urutan - a.urutan)
   const [terpilih, setTerpilih] = useState(terurut[0] ?? null)
   const [lihatLainnya, setLihatLainnya] = useState(false)
 
   const daftarTampil = lihatLainnya ? terurut : terurut.slice(0, TAMPIL_AWAL)
   const adaLainnya = terurut.length > TAMPIL_AWAL
 
-  if (penyakitList.length === 0 || !terpilih) {
+  if (daftar.length === 0 || !terpilih) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
         <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
