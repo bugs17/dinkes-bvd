@@ -1,9 +1,8 @@
 "use client"
 
 import { DokumenArsip } from "@/components/front/dokumen-arsip"
-import { lakipList } from "@/lib/dokumen-arsip"
 
-export function DokumenLakip() {
+export function DokumenLakip({ daftar = [] }) {
   return (
     <DokumenArsip
       judul="Dokumen LAKIP"
@@ -11,7 +10,7 @@ export function DokumenLakip() {
       labelPilih="Pilih tahun"
       labelJenis="Laporan Kinerja Instansi Pemerintah"
       labelKosong="Laporan kinerja"
-      daftar={lakipList}
+      daftar={daftar}
     />
   )
 }

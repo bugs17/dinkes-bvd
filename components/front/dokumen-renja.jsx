@@ -1,9 +1,8 @@
 "use client"
 
 import { DokumenArsip } from "@/components/front/dokumen-arsip"
-import { renjaList } from "@/lib/dokumen-arsip"
 
-export function DokumenRenja() {
+export function DokumenRenja({ daftar = [] }) {
   return (
     <DokumenArsip
       judul="Dokumen RENJA"
@@ -11,7 +10,7 @@ export function DokumenRenja() {
       labelPilih="Pilih tahun"
       labelJenis="Rencana Kerja"
       labelKosong="Rencana kerja"
-      daftar={renjaList}
+      daftar={daftar}
     />
   )
 }

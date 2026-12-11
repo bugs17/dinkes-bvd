@@ -1,9 +1,8 @@
 "use client"
 
 import { DokumenArsip } from "@/components/front/dokumen-arsip"
-import { spmList } from "@/lib/dokumen-arsip"
 
-export function DokumenSpm() {
+export function DokumenSpm({ daftar = [] }) {
   return (
     <DokumenArsip
       judul="Laporan SPM"
@@ -11,7 +10,7 @@ export function DokumenSpm() {
       labelPilih="Pilih tahun"
       labelJenis="Standar Pelayanan Minimal"
       labelKosong="Laporan SPM"
-      daftar={spmList}
+      daftar={daftar}
     />
   )
 }
