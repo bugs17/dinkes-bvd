@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronDown, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { menuUptDinas } from "@/lib/upt-dinas"
 
 function isPathActive(href, pathname) {
   if (!href) return false
@@ -67,31 +68,7 @@ export const menuItems = [
   },
   {
     title: "UPT Dinas",
-    children: [
-      {
-        title: "Distrik 1",
-        children: [
-          { title: "Puskesmas 1", href: "/upt-dinas/distrik-1/puskesmas-1" },
-          { title: "Puskesmas 2", href: "/upt-dinas/distrik-1/puskesmas-2" },
-        ],
-      },
-      {
-        title: "Distrik 2",
-        children: [
-          { title: "Puskesmas 1", href: "/upt-dinas/distrik-2/puskesmas-1" },
-          { title: "Puskesmas 2", href: "/upt-dinas/distrik-2/puskesmas-2" },
-        ],
-      },
-      {
-        title: "Distrik 3",
-        children: [
-          { title: "Puskesmas 1", href: "/upt-dinas/distrik-3/puskesmas-1" },
-          { title: "Puskesmas 2", href: "/upt-dinas/distrik-3/puskesmas-2" },
-        ],
-      },
-      { title: "RSUD", href: "/upt-dinas/rsud" },
-      { title: "RSB", href: "/upt-dinas/rsb" },
-    ],
+    children: menuUptDinas,
   },
   {
     title: "Publikasi",
@@ -130,7 +107,7 @@ function DropdownPanel({ items, align = "left", flyout = "right" }) {
       {items.map((item) => {
         const aktif = isItemActive(item, pathname)
         return (
-          <li key={item.title} className="relative group/sub">
+          <li key={item.href ?? item.title} className="relative group/sub">
             {item.children ? (
               <>
                 <button
@@ -238,7 +215,7 @@ function MobileBranch({ items, onNavigate, depth = 0 }) {
         const aktif = isItemActive(item, pathname)
         if (!item.children) {
           return (
-            <li key={item.title}>
+            <li key={item.href ?? item.title}>
               <Link
                 href={item.href}
                 aria-current={aktif ? "page" : undefined}
@@ -256,7 +233,7 @@ function MobileBranch({ items, onNavigate, depth = 0 }) {
 
         const isOpen = open === item.title
         return (
-          <li key={item.title}>
+          <li key={item.href ?? item.title}>
             <button
               type="button"
               className={cn(
