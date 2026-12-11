@@ -1,18 +1,16 @@
 import Link from "next/link"
-import { profilDinas } from "@/lib/profil-dinas"
+import { UptGaleri } from "@/components/front/upt-galeri"
 
-export function ProfilDinas() {
-  const {
-    judul,
-    ringkasan,
-    foto,
-    fotoKeterangan,
-    tentang,
-    visi,
-    misi,
-    tugas,
-    fungsi,
-  } = profilDinas
+export function ProfilDinas({ data }) {
+  const judul = data?.judul || "Profil Dinas"
+  const ringkasan = data?.ringkasan || ""
+  const foto = Array.isArray(data?.foto) ? data.foto : data?.foto ? [data.foto] : []
+  const fotoKeterangan = data?.fotoKeterangan || ""
+  const tentang = Array.isArray(data?.tentang) ? data.tentang : []
+  const visi = data?.visi || ""
+  const misi = Array.isArray(data?.misi) ? data.misi : []
+  const tugas = data?.tugas || ""
+  const fungsi = Array.isArray(data?.fungsi) ? data.fungsi : []
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
@@ -26,45 +24,35 @@ export function ProfilDinas() {
       <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
         {judul}
       </h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        {ringkasan}
-      </p>
+      {ringkasan ? (
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {ringkasan}
+        </p>
+      ) : null}
 
-      {foto ? (
-        <figure className="mt-8 border border-border bg-background">
-          <img
-            src={foto}
-            alt={fotoKeterangan || "Foto Dinas Kesehatan Kabupaten Boven Digoel"}
-            className="h-auto w-full object-cover aspect-[16/7] bg-muted"
-          />
-          {fotoKeterangan && (
-            <figcaption className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
-              {fotoKeterangan}
-            </figcaption>
-          )}
-        </figure>
-      ) : (
-        <div className="mt-8 border border-dashed border-border bg-background px-6 py-16 text-center">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-            Foto dinas
-          </p>
-          <p className="mt-3 font-serif text-xl text-foreground">
-            Gambar belum tersedia
-          </p>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Foto kantor dinas akan tampil di sini setelah berkas diunggah dari
-            dasbor admin.
-          </p>
-        </div>
-      )}
+      <div className="mt-8">
+        <UptGaleri
+          foto={foto}
+          nama="Dinas Kesehatan Kabupaten Boven Digoel"
+          keterangan={fotoKeterangan}
+          kosongJudul="Gambar belum tersedia"
+          kosongDeskripsi="Foto kantor dinas akan tampil di sini setelah berkas diunggah dari dasbor admin."
+        />
+      </div>
 
       <section className="mt-10 border border-border bg-background px-5 py-6 sm:px-8 sm:py-8">
         <h2 className="font-serif text-xl text-foreground">Tentang dinas</h2>
-        <div className="mt-4 space-y-4 text-sm leading-relaxed text-foreground/90 sm:text-base">
-          {tentang.map((paragraf) => (
-            <p key={paragraf}>{paragraf}</p>
-          ))}
-        </div>
+        {tentang.length > 0 ? (
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-foreground/90 sm:text-base">
+            {tentang.map((paragraf) => (
+              <p key={paragraf}>{paragraf}</p>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-4 text-sm text-muted-foreground">
+            Uraian tentang dinas belum tersedia.
+          </p>
+        )}
       </section>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">

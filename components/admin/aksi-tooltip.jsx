@@ -11,14 +11,14 @@ export function AksiTooltipProvider({ children }) {
   )
 }
 
-export function AksiTooltip({ teks, children }) {
+export function AksiTooltip({ teks, children, side = "top", className }) {
   return (
     <Tooltip.Root>
-      <Tooltip.Trigger render={<span className="inline-flex" />}>
+      <Tooltip.Trigger render={<span className={cn("inline-flex", className)} />}>
         {children}
       </Tooltip.Trigger>
       <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={6} className="z-50">
+        <Tooltip.Positioner side={side} sideOffset={6} className="z-50">
           <Tooltip.Popup
             className={cn(
               "border border-border bg-foreground px-2 py-1 text-xs text-background shadow-sm"

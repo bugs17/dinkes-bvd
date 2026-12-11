@@ -5,7 +5,13 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 
 const INTERVAL_MS = 6500
 
-export function UptGaleri({ foto, nama }) {
+export function UptGaleri({
+  foto,
+  nama,
+  keterangan,
+  kosongJudul = "Gambar belum tersedia",
+  kosongDeskripsi = "Foto UPT akan tampil setelah diunggah dari dasbor admin.",
+}) {
   const daftar = (Array.isArray(foto) ? foto : foto ? [foto] : []).filter(Boolean)
   const [index, setIndex] = useState(0)
   const [reduceMotion, setReduceMotion] = useState(false)
@@ -34,9 +40,9 @@ export function UptGaleri({ foto, nama }) {
   if (daftar.length === 0) {
     return (
       <div className="border border-dashed border-border bg-background px-6 py-16 text-center">
-        <p className="font-serif text-xl text-foreground">Gambar belum tersedia</p>
+        <p className="font-serif text-xl text-foreground">{kosongJudul}</p>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-          Foto UPT akan tampil setelah diunggah dari dasbor admin.
+          {kosongDeskripsi}
         </p>
       </div>
     )
@@ -101,9 +107,16 @@ export function UptGaleri({ foto, nama }) {
           </>
         )}
       </div>
-      {banyak && (
+      {(keterangan || banyak) && (
         <figcaption className="border-t border-border px-4 py-2 text-xs text-muted-foreground">
-          {index + 1} / {daftar.length}
+          {keterangan ? (
+            <span>{keterangan}</span>
+          ) : null}
+          {banyak ? (
+            <span className={keterangan ? "ml-2 text-muted-foreground/80" : undefined}>
+              {index + 1} / {daftar.length}
+            </span>
+          ) : null}
         </figcaption>
       )}
     </figure>
