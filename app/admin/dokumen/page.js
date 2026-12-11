@@ -117,7 +117,7 @@ export default async function AdminDokumenPage({ searchParams }) {
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground">
                 <th className="px-4 py-2.5 font-medium">Judul</th>
                 <th className="px-4 py-2.5 font-medium">Jenis</th>
-                <th className="px-4 py-2.5 font-medium">Tahun / periode</th>
+                <th className="px-4 py-2.5 font-medium">Tahun</th>
                 <th className="px-4 py-2.5 text-right font-medium">Aksi</th>
               </tr>
             </thead>
@@ -126,9 +126,6 @@ export default async function AdminDokumenPage({ searchParams }) {
                 <tr key={item.id} className="border-b border-border last:border-b-0">
                   <td className="px-4 py-3">
                     <p className="font-medium text-foreground">{item.judul}</p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      Urutan {item.urutan}
-                    </p>
                   </td>
                   <td className="px-4 py-3 text-foreground/90">
                     {labelJenisDokumen(item.jenis)}

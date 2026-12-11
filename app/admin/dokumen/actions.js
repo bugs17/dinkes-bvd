@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { tangkapAksi } from "@/lib/aksi-hasil"
-import { hrefPublikDokumen, jenisDokumen, urutanDariLabel } from "@/lib/dokumen-jenis"
+import { hrefPublikDokumen, jenisDokumen, judulDokumenOtomatis } from "@/lib/dokumen-jenis"
 import { prisma } from "@/lib/prisma"
 import { hapusBerkasDokumen, simpanBerkasDokumen } from "@/lib/unggah-dokumen"
 
@@ -20,18 +20,16 @@ function revalidateDokumen(jenis) {
 
 async function bacaForm(formData, { wajibBerkas, berkasLama } = {}) {
   const jenis = jenisDokumen(formData.get("jenis"))
-  const label = String(formData.get("label") || "").trim()
-  const judul = String(formData.get("judul") || "").trim()
-  const urutanAngka = Number.parseInt(String(formData.get("urutan") || ""), 10)
-  const urutan = Number.isFinite(urutanAngka) ? urutanAngka : urutanDariLabel(label)
+  const tahun = Number.parseInt(String(formData.get("tahun") || ""), 10)
   const unggahan = await simpanBerkasDokumen(formData.get("berkas"))
   const berkas = unggahan || berkasLama || ""
+  const tahunIni = new Date().getFullYear() + 1
 
   if (!jenis) {
     throw new Error("Pilih jenis dokumen.")
   }
-  if (!label || !judul) {
-    throw new Error("Lengkapi label dan judul.")
+  if (!Number.isFinite(tahun) || tahun < 1990 || tahun > tahunIni) {
+    throw new Error("Pilih tahun dokumen.")
   }
   if (wajibBerkas && !berkas) {
     throw new Error("Unggah berkas PDF.")
@@ -39,9 +37,9 @@ async function bacaForm(formData, { wajibBerkas, berkasLama } = {}) {
 
   return {
     jenis,
-    label,
-    judul,
-    urutan,
+    label: String(tahun),
+    judul: judulDokumenOtomatis(jenis, tahun),
+    urutan: tahun,
     berkas: berkas || null,
     berkasBaru: unggahan,
   }

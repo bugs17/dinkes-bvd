@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { PilihTahun } from "@/components/admin/pilih-tahun"
 import { FormDenganToast, useFormPending } from "@/components/toast/form-dengan-toast"
 import { toastError } from "@/components/toast/aksi"
 import {
@@ -9,7 +10,7 @@ import {
   tombolKelas,
   tombolUtamaKelas,
 } from "@/lib/admin"
-import { JENIS_DOKUMEN, urutanDariLabel } from "@/lib/dokumen-jenis"
+import { JENIS_DOKUMEN, judulDokumenOtomatis, urutanDariLabel } from "@/lib/dokumen-jenis"
 
 function LabelWajib({ htmlFor, children }) {
   return (
@@ -35,12 +36,16 @@ function TombolKirim({ label }) {
   )
 }
 
+function tahunAwal(awal) {
+  return urutanDariLabel(awal?.label) || Number(awal?.urutan) || new Date().getFullYear()
+}
+
 export function DokumenForm({ action, awal, labelKirim }) {
   const [jenis, setJenis] = useState(awal?.jenis ?? "lakip")
-  const [label, setLabel] = useState(awal?.label ?? "")
+  const [tahun, setTahun] = useState(tahunAwal(awal))
   const [namaBerkas, setNamaBerkas] = useState("")
   const wajibBerkas = !awal?.berkas
-  const urutanAwal = awal?.urutan ?? urutanDariLabel(label)
+  const judul = judulDokumenOtomatis(jenis, tahun)
 
   const gantiBerkas = (event) => {
     setNamaBerkas(event.target.files?.[0]?.name ?? "")
@@ -53,14 +58,9 @@ export function DokumenForm({ action, awal, labelKirim }) {
       toastError("Jenis dokumen wajib dipilih.")
       return
     }
-    if (!String(form.label?.value || "").trim()) {
+    if (!String(form.tahun?.value || "").trim()) {
       event.preventDefault()
-      toastError("Label tahun atau periode wajib diisi.")
-      return
-    }
-    if (!String(form.judul?.value || "").trim()) {
-      event.preventDefault()
-      toastError("Judul wajib diisi.")
+      toastError("Tahun wajib dipilih.")
       return
     }
     if (wajibBerkas && !form.berkas?.files?.length) {
@@ -94,45 +94,27 @@ export function DokumenForm({ action, awal, labelKirim }) {
           </select>
         </div>
         <div>
-          <LabelWajib htmlFor="label">Tahun / periode</LabelWajib>
-          <input
-            id="label"
-            name="label"
-            required
-            value={label}
-            onChange={(event) => setLabel(event.target.value)}
-            placeholder={jenis === "renstra" ? "2026–2030" : "2025"}
-            className={inputKelas}
-          />
+          <LabelWajib htmlFor="tahun">Tahun</LabelWajib>
+          <PilihTahun id="tahun" name="tahun" nilai={tahun} onGanti={setTahun} />
           <p className="mt-1 text-xs text-muted-foreground">
-            Tampil di daftar tahun atau periode halaman publik.
+            Pilih tahun dari kalender. Urutan tampil mengikuti tahun ini.
           </p>
         </div>
       </div>
       <div>
-        <LabelWajib htmlFor="judul">Judul</LabelWajib>
+        <label htmlFor="judul" className={labelKelas}>
+          Judul
+        </label>
         <input
           id="judul"
-          name="judul"
-          required
-          defaultValue={awal?.judul ?? ""}
-          placeholder={
-            jenis === "renstra" ? "RENSTRA 2026–2030" : `${jenis === "spm" ? "Laporan SPM" : jenis.toUpperCase()} Tahun 2025`
-          }
-          className={inputKelas}
-        />
-      </div>
-      <div>
-        <LabelWajib htmlFor="urutan">Urutan</LabelWajib>
-        <input
-          id="urutan"
-          name="urutan"
-          type="number"
-          defaultValue={urutanAwal || ""}
-          className={inputKelas}
+          type="text"
+          readOnly
+          tabIndex={-1}
+          value={judul}
+          className={`${inputKelas} cursor-default bg-muted text-muted-foreground`}
         />
         <p className="mt-1 text-xs text-muted-foreground">
-          Angka lebih besar tampil lebih dulu. Biasanya diisi tahun, misalnya 2025.
+          Diisi otomatis dari jenis dan tahun.
         </p>
       </div>
       <div>
