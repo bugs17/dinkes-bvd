@@ -72,7 +72,7 @@ export function AdminShell({ children }) {
         >
           <div
             className={cn(
-              "flex h-14 shrink-0 items-center gap-2 border-b border-border",
+              "flex h-14 shrink-0 items-center gap-2.5 border-b border-border",
               lebar ? "px-4" : "justify-center px-2 lg:px-0"
             )}
           >
@@ -81,7 +81,7 @@ export function AdminShell({ children }) {
               <p className="font-serif text-sm leading-tight text-foreground">
                 Admin Dinkes
               </p>
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+              <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                 Boven Digoel
               </p>
             </div>
@@ -97,11 +97,11 @@ export function AdminShell({ children }) {
                   aria-label={item.title}
                   onClick={() => setBuka(false)}
                   className={cn(
-                    "flex w-full items-center gap-2.5 py-2 text-sm",
+                    "flex w-full items-center gap-2.5 border-l-2 py-2 text-sm transition-colors",
                     lebar ? "px-4" : "px-4 lg:justify-center lg:px-0",
                     aktif
-                      ? "bg-primary/20 font-medium text-primary"
-                      : "text-foreground/80 hover:bg-muted hover:text-foreground"
+                      ? "border-primary bg-primary/15 font-medium text-foreground"
+                      : "border-transparent text-foreground/75 hover:bg-muted hover:text-foreground"
                   )}
                 >
                   <Ikon className="h-4 w-4 shrink-0" />
@@ -191,7 +191,7 @@ export function AdminShell({ children }) {
               </Link>
             </div>
           </header>
-          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:p-6">
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-5 md:p-8">
             {children}
           </div>
         </div>

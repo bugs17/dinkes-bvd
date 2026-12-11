@@ -1,4 +1,5 @@
-import Link from "next/link"
+import { AdminRingkasan } from "@/components/admin/admin-ringkasan"
+import { daftarFotoProfil, STATUS_DRAF, STATUS_TERBIT } from "@/lib/admin"
 import { prisma } from "@/lib/prisma"
 
 export const dynamic = "force-dynamic"
@@ -9,59 +10,142 @@ export const metadata = {
 
 export default async function AdminBerandaPage() {
   const [
-    berita,
-    pengumuman,
+    beritaTotal,
+    beritaTerbit,
+    beritaDraf,
+    kunjungan,
+    pengumumanTotal,
+    pengumumanTerbit,
     unduhan,
     galeri,
     dokumen,
     penyakit,
     puskesmas,
     rumahSakit,
+    beritaTerbaru,
+    pengumumanTerbaru,
+    profil,
+    organisasi,
+    penyakitTerbaru,
   ] = await Promise.all([
     prisma.berita.count(),
+    prisma.berita.count({ where: { status: STATUS_TERBIT } }),
+    prisma.berita.count({ where: { status: STATUS_DRAF } }),
+    prisma.berita.aggregate({ _sum: { kunjungan: true } }),
     prisma.pengumuman.count(),
+    prisma.pengumuman.count({ where: { status: STATUS_TERBIT } }),
     prisma.unduhan.count(),
     prisma.galeri.count(),
     prisma.dokumen.count(),
     prisma.infografisPenyakit.count(),
     prisma.puskesmas.count(),
     prisma.rumahSakit.count(),
+    prisma.berita.findMany({
+      orderBy: { updatedAt: "desc" },
+      take: 6,
+      select: {
+        id: true,
+        judul: true,
+        status: true,
+        updatedAt: true,
+      },
+    }),
+    prisma.pengumuman.findMany({
+      orderBy: { updatedAt: "desc" },
+      take: 4,
+      select: {
+        id: true,
+        judul: true,
+        status: true,
+        updatedAt: true,
+      },
+    }),
+    prisma.profilDinas.findUnique({ where: { id: "dinas" } }),
+    prisma.organisasi.findUnique({ where: { id: "organisasi" } }),
+    prisma.infografisPenyakit.findFirst({ orderBy: { tahun: "desc" } }),
   ])
 
-  const kartu = [
-    { title: "Berita", nilai: berita, href: "/admin/berita" },
-    { title: "Pengumuman", nilai: pengumuman, href: "/admin/pengumuman" },
-    { title: "Unduhan", nilai: unduhan, href: "/admin/unduhan" },
-    { title: "Galeri", nilai: galeri, href: "/admin/galeri" },
-    { title: "Dokumen", nilai: dokumen, href: "/admin/dokumen" },
-    { title: "Infografis penyakit", nilai: penyakit, href: "/admin/penyakit" },
-    { title: "Puskesmas", nilai: puskesmas, href: "/admin/upt" },
-    { title: "Rumah sakit", nilai: rumahSakit, href: "/admin/rsud" },
+  const tahunIni = Number(
+    new Intl.DateTimeFormat("en-GB", {
+      year: "numeric",
+      timeZone: "Asia/Jayapura",
+    }).format(new Date())
+  )
+  const fotoProfil = daftarFotoProfil(profil?.foto)
+  const profilSiap = Boolean(profil?.judul && profil?.visi && fotoProfil.length)
+  const organisasiSiap = Boolean(organisasi?.gambar)
+  const penyakitSiap = penyakitTerbaru?.tahun === tahunIni
+
+  const aktivitas = [
+    ...beritaTerbaru.map((item) => ({
+      kunci: `berita-${item.id}`,
+      jenis: "Berita",
+      judul: item.judul,
+      href: `/admin/berita/${item.id}`,
+      status: item.status,
+      waktu: item.updatedAt,
+    })),
+    ...pengumumanTerbaru.map((item) => ({
+      kunci: `pengumuman-${item.id}`,
+      jenis: "Pengumuman",
+      judul: item.judul,
+      href: `/admin/pengumuman/${item.id}`,
+      status: item.status,
+      waktu: item.updatedAt,
+    })),
   ]
+    .sort((a, b) => new Date(b.waktu) - new Date(a.waktu))
+    .slice(0, 7)
 
   return (
-    <div className="space-y-6">
-      <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        Kelola konten situs publik. Basis data pengembangan memakai SQLite
-        melalui Prisma. Autentikasi Clerk akan ditambahkan kemudian.
-      </p>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {kartu.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              className="block border border-border bg-background px-5 py-4 hover:bg-muted"
-            >
-              <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                {item.title}
-              </p>
-              <p className="mt-1 font-display text-3xl text-foreground">
-                {item.nilai}
-              </p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <AdminRingkasan
+      data={{
+        berita: { total: beritaTotal, terbit: beritaTerbit, draf: beritaDraf },
+        pengumuman: { total: pengumumanTotal, terbit: pengumumanTerbit },
+        unduhan,
+        galeri,
+        dokumen,
+        penyakit,
+        puskesmas,
+        rumahSakit,
+        kunjungan: kunjungan._sum.kunjungan || 0,
+        aktivitas,
+        kelengkapan: [
+          {
+            label: "Profil dinas",
+            href: "/admin/profil-dinas",
+            siap: profilSiap,
+            ket: profilSiap
+              ? `${fotoProfil.length} foto · visi terisi`
+              : "Lengkapi foto dan visi misi",
+          },
+          {
+            label: "Bagan organisasi",
+            href: "/admin/organisasi",
+            siap: organisasiSiap,
+            ket: organisasiSiap ? "Gambar bagan terunggah" : "Unggah bagan organisasi",
+          },
+          {
+            label: `Infografis ${tahunIni}`,
+            href: "/admin/penyakit",
+            siap: penyakitSiap,
+            ket: penyakitSiap
+              ? penyakitTerbaru.judul
+              : "Belum ada data 10 besar tahun ini",
+          },
+          {
+            label: "Berita terbit",
+            href: "/admin/berita",
+            siap: beritaTerbit > 0,
+            ket:
+              beritaDraf > 0
+                ? `${beritaDraf} masih draf`
+                : beritaTerbit > 0
+                  ? `${beritaTerbit} tayang di situs`
+                  : "Belum ada berita yang dipublikasikan",
+          },
+        ],
+      }}
+    />
   )
 }
