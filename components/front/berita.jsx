@@ -1,11 +1,7 @@
 import Link from "next/link"
-import { beritaList } from "@/lib/berita"
 import { Reveal } from "@/components/front/reveal"
-
-const pengumuman = [
-  "Posyandu Kampung Bande Desember: setiap Rabu, pukul 08.00.",
-  "Surat edaran cuti bersama: pelayanan administrasi tutup 25–26 Desember.",
-]
+import { ambilBeritaTerbaru } from "@/lib/berita"
+import { ambilPengumumanTeks } from "@/lib/pengumuman"
 
 function BeritaItem({ item }) {
   return (
@@ -40,8 +36,11 @@ function BeritaItem({ item }) {
   )
 }
 
-export function Berita() {
-  const terbaru = beritaList.slice(0, 3)
+export async function Berita() {
+  const [terbaru, pengumuman] = await Promise.all([
+    ambilBeritaTerbaru(3),
+    ambilPengumumanTeks(),
+  ])
 
   return (
     <section id="berita" className="bg-muted">
@@ -53,13 +52,19 @@ export function Berita() {
                 Berita
               </h2>
             </Reveal>
-            <ul className="mt-6 divide-y divide-border border-t border-border">
-              {terbaru.map((item, index) => (
-                <Reveal as="li" key={item.slug} delay={index * 90} className="py-5">
-                  <BeritaItem item={item} />
-                </Reveal>
-              ))}
-            </ul>
+            {terbaru.length === 0 ? (
+              <p className="mt-6 border-t border-border pt-5 text-sm text-muted-foreground">
+                Belum ada berita yang diterbitkan.
+              </p>
+            ) : (
+              <ul className="mt-6 divide-y divide-border border-t border-border">
+                {terbaru.map((item, index) => (
+                  <Reveal as="li" key={item.slug} delay={index * 90} className="py-5">
+                    <BeritaItem item={item} />
+                  </Reveal>
+                ))}
+              </ul>
+            )}
             <Reveal delay={280}>
               <Link
                 href="/berita"
@@ -77,16 +82,22 @@ export function Berita() {
               </h2>
             </Reveal>
             <Reveal delay={160}>
-              <ul className="mt-6 border border-border bg-background">
-                {pengumuman.map((text) => (
-                  <li
-                    key={text}
-                    className="px-4 py-4 text-sm leading-relaxed text-foreground border-b border-border last:border-b-0"
-                  >
-                    {text}
-                  </li>
-                ))}
-              </ul>
+              {pengumuman.length === 0 ? (
+                <p className="mt-6 border border-border bg-background px-4 py-4 text-sm text-muted-foreground">
+                  Belum ada pengumuman.
+                </p>
+              ) : (
+                <ul className="mt-6 border border-border bg-background">
+                  {pengumuman.map((item) => (
+                    <li
+                      key={item.id}
+                      className="px-4 py-4 text-sm leading-relaxed text-foreground border-b border-border last:border-b-0"
+                    >
+                      {item.isi || item.judul}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </Reveal>
 
             <Reveal delay={240}>

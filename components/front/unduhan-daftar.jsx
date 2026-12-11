@@ -5,30 +5,32 @@ import Link from "next/link"
 import { Download, FileText, Search } from "lucide-react"
 import { Paginasi } from "@/components/front/paginasi"
 import { Reveal } from "@/components/front/reveal"
-import { unduhanKategori, unduhanList } from "@/lib/unduhan"
 import { cn } from "@/lib/utils"
 
 const PER_HALAMAN = 5
 
-export function UnduhanDaftar() {
+export function UnduhanDaftar({ daftar = [] }) {
   const [kategori, setKategori] = useState("Semua")
   const [cari, setCari] = useState("")
   const [halaman, setHalaman] = useState(1)
 
+  const unduhanKategori = useMemo(() => {
+    const unik = [...new Set(daftar.map((item) => item.kategori).filter(Boolean))]
+    return ["Semua", ...unik]
+  }, [daftar])
+
   const terfilter = useMemo(() => {
     const kata = cari.trim().toLowerCase()
-    return [...unduhanList]
-      .sort((a, b) => b.tanggalIso.localeCompare(a.tanggalIso))
-      .filter((item) => {
-        const cocokKategori = kategori === "Semua" || item.kategori === kategori
-        if (!cocokKategori) return false
-        if (!kata) return true
-        const haystack = [item.judul, item.ringkasan, item.kategori, item.format]
-          .join(" ")
-          .toLowerCase()
-        return haystack.includes(kata)
-      })
-  }, [kategori, cari])
+    return daftar.filter((item) => {
+      const cocokKategori = kategori === "Semua" || item.kategori === kategori
+      if (!cocokKategori) return false
+      if (!kata) return true
+      const haystack = [item.judul, item.ringkasan, item.kategori, item.format]
+        .join(" ")
+        .toLowerCase()
+      return haystack.includes(kata)
+    })
+  }, [daftar, kategori, cari])
 
   const totalHalaman = Math.max(1, Math.ceil(terfilter.length / PER_HALAMAN))
   const halamanAman = Math.min(halaman, totalHalaman)

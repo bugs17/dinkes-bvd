@@ -19,7 +19,7 @@ COPY . .
 # COPY .env .
 
 # Generate Prisma Client
-# RUN npx prisma generate
+RUN npx prisma generate
 
 # Build aplikasi Next.js
 RUN rm -rf .next

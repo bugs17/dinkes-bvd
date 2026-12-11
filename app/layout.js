@@ -1,4 +1,5 @@
 import { Fraunces, Source_Sans_3, Source_Serif_4 } from "next/font/google"
+import { AppToaster } from "@/components/toast/app-toaster"
 import "./globals.css"
 
 const sourceSans = Source_Sans_3({
@@ -39,7 +40,10 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        <AppToaster />
+      </body>
     </html>
   )
 }

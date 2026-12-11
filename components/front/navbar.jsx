@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog"
 import { DesktopNav, MobileNav } from "@/components/front/nav-menu"
 import { ThemeToggle } from "@/components/front/theme-toggle"
+import { toastError, toastPeringatan } from "@/components/toast/aksi"
 
 function IconFacebook({ className }) {
   return (
@@ -46,8 +47,11 @@ export function Navbar({ sticky = true }) {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault()
-    if (!searchQuery.trim()) return
-    alert(`Mencari: ${searchQuery}`)
+    if (!searchQuery.trim()) {
+      toastError("Masukkan kata kunci pencarian.")
+      return
+    }
+    toastPeringatan(`Pencarian belum terhubung ke data. Kata kunci: ${searchQuery}`)
   }
 
   return (

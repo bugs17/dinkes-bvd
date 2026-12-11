@@ -4,19 +4,16 @@ import { Footer } from "@/components/front/footer"
 import { Navbar } from "@/components/front/navbar"
 import { BeritaAksi } from "@/components/front/berita-aksi"
 import {
-  beritaList,
-  getBeritaBySlug,
-  getBeritaRekomendasi,
-  getKunjungan,
+  ambilBeritaBySlug,
+  ambilBeritaRekomendasi,
+  STATUS_DRAF,
 } from "@/lib/berita"
 
-export function generateStaticParams() {
-  return beritaList.map((item) => ({ slug: item.slug }))
-}
+export const dynamic = "force-dynamic"
 
 export async function generateMetadata({ params }) {
   const { slug } = await params
-  const item = getBeritaBySlug(slug)
+  const item = await ambilBeritaBySlug(slug)
   if (!item) {
     return { title: "Berita tidak ditemukan" }
   }
@@ -28,12 +25,12 @@ export async function generateMetadata({ params }) {
 
 export default async function BeritaDetailPage({ params }) {
   const { slug } = await params
-  const item = getBeritaBySlug(slug)
+  const item = await ambilBeritaBySlug(slug)
 
   if (!item) notFound()
 
-  const rekomendasi = getBeritaRekomendasi(item.slug)
-  const kunjungan = getKunjungan(item)
+  const rekomendasi = await ambilBeritaRekomendasi(item.slug)
+  const draf = item.status === STATUS_DRAF
 
   return (
     <>
@@ -50,6 +47,12 @@ export default async function BeritaDetailPage({ params }) {
             </Link>
           </p>
 
+          {draf && (
+            <p className="mt-4 border border-border bg-muted px-3 py-2 text-sm text-muted-foreground">
+              Ini draf. Belum tampil di daftar berita publik.
+            </p>
+          )}
+
           <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-12">
             <article className="lg:col-span-8">
               <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
@@ -61,7 +64,7 @@ export default async function BeritaDetailPage({ params }) {
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 {item.ringkasan}
               </p>
-              <BeritaAksi judul={item.judul} kunjungan={kunjungan} />
+              <BeritaAksi judul={item.judul} kunjungan={item.kunjungan} />
               <div className="mt-8 aspect-[16/9] overflow-hidden border border-border bg-muted">
                 <img
                   src={item.gambar}
@@ -69,11 +72,10 @@ export default async function BeritaDetailPage({ params }) {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="mt-8 space-y-4 text-base leading-relaxed text-foreground">
-                {item.isi.map((paragraf) => (
-                  <p key={paragraf}>{paragraf}</p>
-                ))}
-              </div>
+              <div
+                className="mt-8 space-y-4 text-base leading-relaxed text-foreground [&_a]:underline [&_a]:underline-offset-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5"
+                dangerouslySetInnerHTML={{ __html: item.isi }}
+              />
               <p className="mt-10">
                 <Link
                   href="/berita"

@@ -5,28 +5,25 @@ import Link from "next/link"
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react"
 import { Paginasi } from "@/components/front/paginasi"
 import { Reveal } from "@/components/front/reveal"
-import { galeriFilter, galeriList } from "@/lib/galeri"
+import { galeriFilter } from "@/lib/galeri"
 import { cn } from "@/lib/utils"
 
 const PER_HALAMAN = 6
 
 function thumbnail(item) {
-  return item.jenis === "video" ? item.thumbnail || item.src : item.src
+  return item.thumbnail || item.src
 }
 
-export function GaleriDaftar() {
+export function GaleriDaftar({ daftar = [] }) {
   const [filter, setFilter] = useState("Semua")
   const [halaman, setHalaman] = useState(1)
   const [aktifId, setAktifId] = useState(null)
 
   const terfilter = useMemo(() => {
-    const terurut = [...galeriList].sort((a, b) =>
-      b.tanggalIso.localeCompare(a.tanggalIso)
-    )
-    if (filter === "Semua") return terurut
+    if (filter === "Semua") return daftar
     const jenis = filter === "Video" ? "video" : "foto"
-    return terurut.filter((item) => item.jenis === jenis)
-  }, [filter])
+    return daftar.filter((item) => item.jenis === jenis)
+  }, [daftar, filter])
 
   const totalHalaman = Math.max(1, Math.ceil(terfilter.length / PER_HALAMAN))
   const halamanAman = Math.min(halaman, totalHalaman)

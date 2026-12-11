@@ -5,8 +5,13 @@ import { Informasi } from "@/components/front/informasi"
 import { Navbar } from "@/components/front/navbar"
 import { QuickLinks } from "@/components/front/quicklinks"
 import { Tautan } from "@/components/front/tautan"
+import { ambilPengumumanGambar } from "@/lib/pengumuman"
 
-export default function Home() {
+export const dynamic = "force-dynamic"
+
+export default async function Home() {
+  const poster = await ambilPengumumanGambar()
+
   return (
     <>
       <Navbar />
@@ -14,7 +19,7 @@ export default function Home() {
         <Hero />
         <QuickLinks />
         <Berita />
-        <Informasi />
+        <Informasi daftar={poster} />
         <Tautan />
       </main>
       <Footer />

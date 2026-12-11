@@ -1,0 +1,153 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Berita {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  judul     String
+  ringkasan String
+  gambar    String
+  isi       String
+  tanggal   DateTime
+  status    String   @default("terbit")
+  kunjungan Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, tanggal])
+}
+
+model Pengumuman {
+  id        String   @id @default(cuid())
+  jenis     String
+  judul     String
+  isi       String   @default("")
+  gambar    String?
+  urutan    Int      @default(0)
+  status    String   @default("terbit")
+  tanggal   DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([jenis, status, urutan])
+}
+
+model Unduhan {
+  id        String   @id @default(cuid())
+  judul     String
+  ringkasan String
+  kategori  String
+  format    String
+  ukuran    String
+  berkas    String
+  tanggal   DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Galeri {
+  id        String   @id @default(cuid())
+  judul     String
+  jenis     String
+  src       String
+  thumbnail String?
+  tanggal   DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ProfilDinas {
+  id             String   @id @default("dinas")
+  judul          String
+  ringkasan      String
+  foto           String?
+  fotoKeterangan String?
+  tentang        Json
+  visi           String
+  misi           Json
+  tugas          String
+  fungsi         Json
+  updatedAt      DateTime @updatedAt
+}
+
+model Organisasi {
+  id         String   @id @default("organisasi")
+  judul      String
+  keterangan String
+  gambar     String?
+  diunggah   String?
+  updatedAt  DateTime @updatedAt
+}
+
+model Dokumen {
+  id        String   @id @default(cuid())
+  jenis     String
+  label     String
+  judul     String
+  berkas    String?
+  urutan    Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([jenis, urutan])
+}
+
+model InfografisPenyakit {
+  id        String   @id @default(cuid())
+  tahun     Int      @unique
+  judul     String
+  gambar    String?
+  sumber    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Distrik {
+  id        String      @id @default(cuid())
+  slug      String      @unique
+  nama      String
+  puskesmas Puskesmas[]
+}
+
+model Puskesmas {
+  id        String   @id @default(cuid())
+  slug      String
+  nama      String
+  jenis     String
+  alamat    String
+  telepon   String
+  jam       String
+  kepala    String
+  foto      Json
+  layanan   Json
+  tentang   Json
+  distrikId String
+  distrik   Distrik  @relation(fields: [distrikId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([distrikId, slug])
+}
+
+model RumahSakit {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  nama       String
+  singkatan  String
+  jenis      String
+  alamat     String
+  telepon    String
+  jam        String
+  kepala     String
+  foto       Json
+  layanan    Json
+  tentang    Json
+  bed        Json?
+  updatedAt  DateTime @updatedAt
+}
